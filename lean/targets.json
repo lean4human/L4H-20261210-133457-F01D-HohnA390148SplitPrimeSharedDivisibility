@@ -24,6 +24,30 @@
           "value": "猜想限制了能被同一个素数幂整除的半径个数，适用于每个模 $3$ 余 $1$ 的素数及其所有正整数次幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent starts at one. Distinct indices with equal radius values each count, and the chosen index is excluded from the count.",
+        "correspondence": {
+          "conclusion": "The number of distinct other indices whose radius is divisible by the same prime power is either one or two.",
+          "correspondence": "The source uses sorted rows. The common gcd, reciprocal equation, divisibility premise and companion count are invariant under simultaneous relabeling of the four positions.",
+          "definitions": "Fin 4 indexes the four radii, the common gcd is one, and the Descartes equality uses the rational reciprocals of all four radii.",
+          "hypotheses": "The quadruple has positive radii and is primitive and satisfies the rational coefficient-three equation. The selected natural prime has remainder one modulo three, and its positive power divides the radius at the chosen index.",
+          "reviewer": "site-review-wYvP66zJVFr0OPW3UnDlbzGwcrEXcduDF4XdmjeYM74",
+          "scope": "The target states Hohn’s split-prime clause for all primitive quadruples and positive exponents. The source’s adjacent clauses address separate questions.",
+          "source_statement": "The opening OEIS A390148 comment defines primitive positive integer spherical Descartes quadruples. The comment beginning “For each term in a quadruple” states the split-prime conjecture."
+        },
+        "dependencies": "The target uses Mathlib natural primality, divisibility and powers, rational arithmetic, the finite gcd and finite set cardinality. The formal proof is identified separately by its fixed TrureTuring declaration.",
+        "domains": "Radii, the prime and the positive exponent are natural numbers. The four indices are in Fin 4. The reciprocal equation is interpreted in the rational numbers.",
+        "evidence": {
+          "audit_sha256": "ebe0241421c0f909e72dd3c2ab589da00904f5ce956680b953c00514a6663cf0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d74c77effe179e5a22f5ef8bddf361931d172f8fa1d8b8c3b3c0b22afa824fa"
+        },
+        "nonvacuity": "The source rows (3,3,7,21) and (12,21,28,84) satisfy the primitive Descartes conditions and give respectively one and two other indices at the threshold p = 7 and k = 1.",
+        "preparer": "site-publication-78cdc35cd686eee28d627e4eb0a5909c82717730",
+        "reviewer": "site-review-wYvP66zJVFr0OPW3UnDlbzGwcrEXcduDF4XdmjeYM74",
+        "source_sha256": "a360520ad687c97273781eac0685208960718aee6484ea2dbf7998437ee31636",
+        "target_digest": "9b362d91ce7cc07c40f95e4829073e8e4a43999e4e1f5fd6f9eaa9b14b6ba357"
+      },
       "source": {
         "authors": [
           "Charles L. Hohn"
@@ -34,7 +58,7 @@
         "revision": "78cdc35cd686eee28d627e4eb0a5909c82717730",
         "sha256": "a360520ad687c97273781eac0685208960718aee6484ea2dbf7998437ee31636"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b362d91ce7cc07c40f95e4829073e8e4a43999e4e1f5fd6f9eaa9b14b6ba357"
     }
   }
