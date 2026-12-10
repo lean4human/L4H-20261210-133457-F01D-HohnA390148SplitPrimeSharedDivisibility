@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source examples allow repeated radii, which remain separate coordinates in the indexed quadruple.",
+      "clause": "primitive-positive-radii",
+      "conclusion": "The positivity and common gcd implications specify which quadruples enter the subsequent divisibility claim.",
+      "definitions": "The four radii are natural numbers, and primitive means that their common greatest common divisor equals one.",
+      "dependencies": "Fin 4 supplies the four indices and Finset.univ.gcd r takes the gcd of the corresponding four natural values.",
+      "hypotheses": "The original opening comment requires positive primitive integer solutions of the displayed Descartes equation.",
+      "nonvacuity": "The source row (3,3,7,21) is positive, has common gcd one, and satisfies the rational equation.",
+      "quantifiers": "Every indexed quadruple is quantified first, and positivity is required at every one of its four positions.",
+      "scope_and_credit": "This is the common setting of Hohn’s OEIS A390148 comments, applied here to his split-prime clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All radii are positive, so each reciprocal is well-defined. Both sums include all four positions, including repetitions.",
+      "clause": "rational-descartes-equation",
+      "conclusion": "The rational equality is the condition for applying the subsequent assertion about shared divisibility.",
+      "definitions": "All four reciprocals and both sums are in the rationals. The left sum is squared and the right squares are summed.",
+      "dependencies": "The equation uses finite sums over Fin 4 and rational arithmetic. The tangent configuration describes the equation.",
+      "hypotheses": "The original Comments paragraph gives the reciprocal equation with coefficient three for four spheres and a plane.",
+      "nonvacuity": "For the source row (3,3,7,21), both sides of the displayed equation have rational value 36/49.",
+      "quantifiers": "The Descartes equation is required for the same four radii before any prime, exponent, or index is selected.",
+      "scope_and_credit": "Hohn gives this equation in the opening comment of A390148. The separately cited four-circle case has a different setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cases p = 3 and residue two occur in neighboring OEIS clauses with their own valuation statements.",
+      "clause": "split-prime-range",
+      "conclusion": "Every eligible prime is subject to the shared-divisibility rule for its positive powers.",
+      "definitions": "The split-prime condition in the source is the residue-one congruence modulo three, written p % 3 = 1 in Lean.",
+      "dependencies": "Mathlib Nat.Prime and the natural-number remainder by three express the two hypotheses on the same p.",
+      "hypotheses": "Both primality and the residue-one condition are hypotheses on p, following OEIS A390148’s split-prime sentence.",
+      "nonvacuity": "The prime 7 has residue one modulo three and divides the third and fourth entries of (3,3,7,21).",
+      "quantifiers": "Every natural prime satisfying the congruence is quantified for each eligible quadruple.",
+      "scope_and_credit": "This is the prime range in Hohn’s split-prime conjecture in the OEIS A390148 Comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible exponent is one. An index where the selected power fails to divide its radius supplies no premise.",
+      "clause": "positive-power-and-chosen-index",
+      "conclusion": "For each qualifying chosen coordinate, the conclusion uses the same prime and exponent for the companion coordinates.",
+      "definitions": "The source’s positive power is p raised to the natural exponent k, and divisibility is on the radius at index i.",
+      "dependencies": "Lean uses natural powers and divisibility, and Fin 4 represents the four displayed one-based coordinate labels.",
+      "hypotheses": "The premise for this coordinate requires both k greater than zero and divisibility of r at i by p to that exponent.",
+      "nonvacuity": "The source row (3,3,7,21) satisfies the trigger for p = 7, k = 1, and one-based index i = 3.",
+      "quantifiers": "For each eligible prime, the target universally quantifies every positive exponent and every one of the four indices.",
+      "scope_and_credit": "The quantifiers express Hohn’s phrase “For each term in a quadruple that is divisible by a positive power”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed cardinalities exclude zero and three other coordinates, and equal radius values at different indices each count.",
+      "clause": "one-or-two-other-indices",
+      "conclusion": "The filter excludes i and keeps exactly the j for which p to k divides r at j. Its cardinality is one or two.",
+      "definitions": "At least the same positive power means divisibility by p to k. A radius with higher valuation also qualifies.",
+      "dependencies": "Both disjuncts use the same finite filter on Fin 4, so their equality alternatives compare the same cardinality.",
+      "hypotheses": "The count is taken under the hypotheses on the quadruple and the condition that the selected power divides r at i.",
+      "nonvacuity": "At threshold 7, the source rows (3,3,7,21) and (12,21,28,84) exhibit respectively one and two companion indices.",
+      "quantifiers": "For a fixed eligible p, k, and i, the count ranges over all indices j in the same four-element type.",
+      "scope_and_credit": "This is the positive assertion in Hohn’s source conjecture. The fixed TrureTuring declaration proves this same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated radius contributes once at each index it occupies. The four positions and the rational domain remain fixed.",
+      "clause": "rational-domain-and-coordinate-conventions",
+      "conclusion": "A permutation carries the chosen index and its set of qualifying companions to corresponding positions of the reordered row.",
+      "definitions": "The equation uses rational reciprocals and the count uses distinct positions, including positions with equal values.",
+      "dependencies": "The rational sums and common gcd are permutation-invariant, and the qualifying index sets correspond by the same permutation.",
+      "hypotheses": "The source uses sorted rows as representatives of positive primitive quadruples. Permutation preserves every hypothesis.",
+      "nonvacuity": "The original examples include the repeated 3 in (3,3,7,21), which is an eligible primitive row.",
+      "quantifiers": "The four positions range over all indexed assignments, and each qualifying index is considered in the same target.",
+      "scope_and_credit": "The conventions preserve Hohn’s conjecture for the sorted OEIS rows while expressing the count on indexed quadruples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d74c77effe179e5a22f5ef8bddf361931d172f8fa1d8b8c3b3c0b22afa824fa",
+  "repository": "lean4human/L4H-20261210-133457-F01D-HohnA390148SplitPrimeSharedDivisibility",
+  "reviewer_operation": "site-review-wYvP66zJVFr0OPW3UnDlbzGwcrEXcduDF4XdmjeYM74",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes the original setting of four positive radii with common gcd one and the rational coefficient-three Descartes equation. It preserves the universal prime, positive exponent and selected radius quantifiers, and requires exactly one or two other indexed radii to share the specified divisor. Permuting a sorted source row preserves the premises and the number of companions. The adjacent OEIS conjectures have separate source clauses and targets.",
+  "source_digest": "a360520ad687c97273781eac0685208960718aee6484ea2dbf7998437ee31636",
+  "target_id": "proposition"
+}

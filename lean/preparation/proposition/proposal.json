@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r_1,r_2,r_3,r_4$ be positive integers with $\\gcd(r_1,r_2,r_3,r_4)=1$.",
+      "id": "primitive-positive-radii",
+      "lean_fragment": "  ∀ (r : Fin 4 → ℕ), (∀ i, 0 < r i) → Finset.univ.gcd r = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose they satisfy the Descartes equation for four mutually tangent spheres and a common tangent plane\n$$\n\\left(\\sum_{i=1}^{4}\\frac{1}{r_i}\\right)^2\n=3\\sum_{i=1}^{4}\\left(\\frac{1}{r_i}\\right)^2.\n$$",
+      "id": "rational-descartes-equation",
+      "lean_fragment": "    (∑ i, (1 / r i : ℚ)) ^ 2 = 3 * (∑ i, (1 / r i : ℚ) ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $p\\equiv 1\\pmod{3}$",
+      "id": "split-prime-range",
+      "lean_fragment": "    ∀ (p : ℕ), p.Prime → p % 3 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $k\\ge 1$, and every index $i\\in\\{1,2,3,4\\}$ with $p^k\\mid r_i$",
+      "id": "positive-power-and-chosen-index",
+      "lean_fragment": "      ∀ (k : ℕ), 0 < k → ∀ (i : Fin 4), p ^ k ∣ r i →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly one or two of the other indices $j$ satisfy $p^k\\mid r_j$.",
+      "id": "one-or-two-other-indices",
+      "lean_fragment": "        (Finset.univ.filter fun j => j ≠ i ∧ p ^ k ∣ r j).card = 1 ∨\n        (Finset.univ.filter fun j => j ≠ i ∧ p ^ k ∣ r j).card = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reciprocal equation is over the rationals. The radii may appear in any order, and equal radii at different indices are counted separately.",
+      "id": "rational-domain-and-coordinate-conventions",
+      "lean_fragment": "  ∀ (r : Fin 4 → ℕ), (∀ i, 0 < r i) → Finset.univ.gcd r = 1 →\n    (∑ i, (1 / r i : ℚ)) ^ 2 = 3 * (∑ i, (1 / r i : ℚ) ^ 2) →\n    ∀ (p : ℕ), p.Prime → p % 3 = 1 →\n      ∀ (k : ℕ), 0 < k → ∀ (i : Fin 4), p ^ k ∣ r i →\n        (Finset.univ.filter fun j => j ≠ i ∧ p ^ k ∣ r j).card = 1 ∨\n        (Finset.univ.filter fun j => j ≠ i ∧ p ^ k ∣ r j).card = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78cdc35cd686eee28d627e4eb0a5909c82717730",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the complete conjecture as a cardinality condition on the three possible companion indices for each qualifying radius.",
+      "credit": "Charles L. Hohn posed the conjecture in OEIS A390148. TrureTuring supplies the separately cited formal proof at its fixed revision.",
+      "motivation": "The conjecture asks how many radii in a primitive spherical Descartes quadruple share a given positive split-prime power as a divisor.",
+      "statement": "Let $r_1,r_2,r_3,r_4$ be positive integers with $\\gcd(r_1,r_2,r_3,r_4)=1$. Suppose they satisfy the Descartes equation for four mutually tangent spheres and a common tangent plane\n$$\n\\left(\\sum_{i=1}^{4}\\frac{1}{r_i}\\right)^2\n=3\\sum_{i=1}^{4}\\left(\\frac{1}{r_i}\\right)^2.\n$$\nFor every prime $p\\equiv 1\\pmod{3}$, every integer $k\\ge 1$, and every index $i\\in\\{1,2,3,4\\}$ with $p^k\\mid r_i$, exactly one or two of the other indices $j$ satisfy $p^k\\mid r_j$.",
+      "title": "Hohn’s split-prime divisibility conjecture for spherical Descartes quadruples"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个满足前提的下标计数，要求其余三个下标中恰有一个或两个对应半径能被同一个素数幂整除。",
+      "credit": "Charles L. Hohn 在 OEIS A390148 提出猜想。TrureTuring 在引用的固定提交中给出完整的 Lean 证明。",
+      "motivation": "这个猜想问，在本原球面笛卡尔四元组中，指定的正分裂素数幂能同时整除多少个半径。",
+      "statement": "设 $r_1,r_2,r_3,r_4$ 为正整数，且 $\\gcd(r_1,r_2,r_3,r_4)=1$。假设它们满足四个两两相切且与同一平面相切的球所对应的笛卡尔方程\n$$\n\\left(\\sum_{i=1}^{4}\\frac{1}{r_i}\\right)^2\n=3\\sum_{i=1}^{4}\\left(\\frac{1}{r_i}\\right)^2.\n$$\n对每个满足 $p\\equiv 1\\pmod{3}$ 的素数 $p$、每个整数 $k\\ge 1$ 以及每个满足 $p^k\\mid r_i$ 的下标 $i\\in\\{1,2,3,4\\}$，恰有一个或两个其余下标 $j$ 满足 $p^k\\mid r_j$。",
+      "title": "Hohn 关于球面笛卡尔四元组的分裂素数整除性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133457-F01D-HohnA390148SplitPrimeSharedDivisibility",
+  "review_scope": {
+    "boundary_cases": "The exponent starts at one. Distinct indices with equal radius values each count, and the chosen index is excluded from the count.",
+    "correspondence": {
+      "conclusion": "The number of distinct other indices whose radius is divisible by the same prime power is either one or two.",
+      "correspondence": "The source uses sorted rows. The common gcd, reciprocal equation, divisibility premise and companion count are invariant under simultaneous relabeling of the four positions.",
+      "definitions": "Fin 4 indexes the four radii, the common gcd is one, and the Descartes equality uses the rational reciprocals of all four radii.",
+      "hypotheses": "The quadruple has positive radii and is primitive and satisfies the rational coefficient-three equation. The selected natural prime has remainder one modulo three, and its positive power divides the radius at the chosen index.",
+      "reviewer": "site-review-wYvP66zJVFr0OPW3UnDlbzGwcrEXcduDF4XdmjeYM74",
+      "scope": "The target states Hohn’s split-prime clause for all primitive quadruples and positive exponents. The source’s adjacent clauses address separate questions.",
+      "source_statement": "The opening OEIS A390148 comment defines primitive positive integer spherical Descartes quadruples. The comment beginning “For each term in a quadruple” states the split-prime conjecture."
+    },
+    "dependencies": "The target uses Mathlib natural primality, divisibility and powers, rational arithmetic, the finite gcd and finite set cardinality. The formal proof is identified separately by its fixed TrureTuring declaration.",
+    "domains": "Radii, the prime and the positive exponent are natural numbers. The four indices are in Fin 4. The reciprocal equation is interpreted in the rational numbers.",
+    "nonvacuity": "The source rows (3,3,7,21) and (12,21,28,84) satisfy the primitive Descartes conditions and give respectively one and two other indices at the threshold p = 7 and k = 1.",
+    "preparer": "site-publication-78cdc35cd686eee28d627e4eb0a5909c82717730",
+    "reviewer": "site-review-wYvP66zJVFr0OPW3UnDlbzGwcrEXcduDF4XdmjeYM74",
+    "source_sha256": "a360520ad687c97273781eac0685208960718aee6484ea2dbf7998437ee31636",
+    "target_digest": "9b362d91ce7cc07c40f95e4829073e8e4a43999e4e1f5fd6f9eaa9b14b6ba357"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles L. Hohn"
+    ],
+    "locator": "OEIS A390148, revision 23 (17 November 2025), Comments (%C). The paragraph beginning “For each term in a quadruple” states the conjecture. The opening Comments paragraph gives the reciprocal equation.",
+    "path": "README.md",
+    "prior_credit": "Charles L. Hohn posed this conjecture in OEIS A390148. TrureTuring later formalized the complete conjecture in D5.S3.Arith.Descartes.SplitPrimeSphereRadii.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "78cdc35cd686eee28d627e4eb0a5909c82717730",
+    "sha256": "a360520ad687c97273781eac0685208960718aee6484ea2dbf7998437ee31636"
+  },
+  "source_digest": "a360520ad687c97273781eac0685208960718aee6484ea2dbf7998437ee31636",
+  "sources": {
+    "README.md": {
+      "sha256": "a360520ad687c97273781eac0685208960718aee6484ea2dbf7998437ee31636"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : Fin 4 → ℕ), (∀ i, 0 < r i) → Finset.univ.gcd r = 1 →\n    (∑ i, (1 / r i : ℚ)) ^ 2 = 3 * (∑ i, (1 / r i : ℚ) ^ 2) →\n    ∀ (p : ℕ), p.Prime → p % 3 = 1 →\n      ∀ (k : ℕ), 0 < k → ∀ (i : Fin 4), p ^ k ∣ r i →\n        (Finset.univ.filter fun j => j ≠ i ∧ p ^ k ∣ r j).card = 1 ∨\n        (Finset.univ.filter fun j => j ≠ i ∧ p ^ k ∣ r j).card = 2\n",
+    "state": "preparing",
+    "target_digest": "9b362d91ce7cc07c40f95e4829073e8e4a43999e4e1f5fd6f9eaa9b14b6ba357"
+  },
+  "target_id": "proposition"
+}
